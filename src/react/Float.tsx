@@ -4,7 +4,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
-export type FloatPlace = 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end' | 'right-start' | 'bottom-center' | 'top-center';
+import { PAD, placeBox, type Place } from '../place';
+
+export type FloatPlace = Place;
 
 export type FloatProps = {
   anchor: HTMLElement | null | undefined;
@@ -22,7 +24,6 @@ export type FloatProps = {
   children: ReactNode;
 };
 
-const PAD = 8;
 const stack: HTMLElement[] = ((globalThis as { __wbFloats?: HTMLElement[] }).__wbFloats ??= []);
 
 export function Float({ anchor, place = 'bottom-start', gap = 6, match, manual, onClose, className, style, children, ...aria }: FloatProps) {
@@ -40,18 +41,7 @@ export function Float({ anchor, place = 'bottom-start', gap = 6, match, manual, 
     const sized: CSSProperties = match === 'width' ? { width: a.width } : match === 'min' ? { minWidth: a.width } : {};
     Object.assign(p.style, { width: sized.width ? `${a.width}px` : '', minWidth: sized.minWidth ? `${a.width}px` : '', maxHeight: `${vh - 2 * PAD}px` });
     const w = p.offsetWidth, h = p.offsetHeight;
-    let top: number, left: number;
-    if (place === 'right-start') {
-      left = a.right + gap + w <= vw - PAD ? a.right + gap : a.left - gap - w;
-      top = a.top;
-    } else {
-      const below = vh - a.bottom - gap - PAD, above = a.top - gap - PAD;
-      const up = place.startsWith('top') ? above >= h || above >= below : below < h && above > below;
-      top = up ? a.top - gap - h : a.bottom + gap;
-      left = place.endsWith('end') ? a.right - w : place.endsWith('center') ? a.left + (a.width - w) / 2 : a.left;
-    }
-    left = Math.max(PAD, Math.min(left, vw - PAD - w));
-    top = Math.max(PAD, Math.min(top, vh - PAD - h));
+    const { top, left } = placeBox(a, w, h, place, gap, vw, vh);
     setPos({ top, left, maxHeight: vh - 2 * PAD, ...sized });
   }, [anchor, place, gap, match]);
 

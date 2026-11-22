@@ -21,5 +21,11 @@ export { default as PageHeader } from './PageHeader.vue';
 export { headPref, headCompact } from './density';
 export { default as SettingRow } from './SettingRow.vue';
 export { default as Float } from './Float.vue';
+// 박스 언어: Surface(흐름 안) · Panel(겹침) + 앵커 자리(useAnchored·placeBox)
+export { default as Surface } from './Surface.vue';
+export { default as Panel } from './Panel.vue';
+export { surfaceClass, panelClass, type SurfaceKind, type SurfaceTone, type PanelAppearance, type PanelShape } from './box';
+export { useAnchored, type AnchoredOptions } from './useAnchored';
+export { placeBox, type Place } from './place';
 export { default as Icon } from './Icon.vue';
 export { ICONS, type IconName } from './icons';

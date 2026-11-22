@@ -3,6 +3,8 @@
 export { cx } from './cx';
 export { Icon, type IconProps } from './Icon';
 export { Float, type FloatProps, type FloatPlace } from './Float';
+export { Surface, Panel, type SurfaceProps, type PanelProps } from './Box';
+export type { SurfaceKind, SurfaceTone, PanelAppearance, PanelShape } from '../box';
 export {
   Button,
   IconButton,

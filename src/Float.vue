@@ -2,12 +2,14 @@
 // 떠 있는 층(펼침 메뉴·고르개·팝오버). 칸(.island)의 overflow·쌓임 맥락에 갇히지 않게 body 로 옮겨(Teleport)
 // 앵커 자리를 보고 fixed 로 띄운다: 들어가는 쪽으로 위아래를 뒤집고, 화면 밖으로 나가면 밀어 넣는다. 쌓임은 --z-float 하나(styles/layers.css).
 // 바깥을 누르거나 Esc 면 close. 이 Float 뒤에 열린 Float(안에서 연 하위 메뉴·고르개) 안을 누른 것은 바깥이 아니다
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
+import type { Place } from './place';
+import { useAnchored } from './useAnchored';
 
 const props = withDefaults(
   defineProps<{
     anchor: HTMLElement | null | undefined;
-    place?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end' | 'right-start';
+    place?: Place;
     gap?: number;
     /** 앵커 폭에 맞춤: min(최소 폭) · width(같은 폭) */
     match?: 'min' | 'width';
@@ -19,36 +21,12 @@ const props = withDefaults(
 defineOptions({ inheritAttrs: false });
 const emit = defineEmits<{ close: [] }>();
 const el = ref<HTMLElement | null>(null);
-const style = ref<Record<string, string>>({ top: '0px', left: '0px', visibility: 'hidden' });
-const PAD = 8;
 
 // 열린 Float 차례. 뒤에 열린 것 안을 누르면 앞의 것은 닫지 않는다
 const stack: HTMLElement[] = ((globalThis as any).__wbFloats ??= []);
 
-function place() {
-  const p = el.value;
-  const a = props.anchor?.getBoundingClientRect();
-  if (!p || !a) return;
-  // 앵커가 사라졌으면(칸을 닫음·다시 그림) 함께 닫는다
-  if (!props.anchor!.isConnected || (!a.width && !a.height)) return void emit('close');
-  const vw = innerWidth, vh = innerHeight, g = props.gap;
-  const sized: Record<string, string> = props.match === 'width' ? { width: `${a.width}px` } : props.match === 'min' ? { minWidth: `${a.width}px` } : {};
-  Object.assign(p.style, sized, { maxHeight: `${vh - 2 * PAD}px` });
-  const w = p.offsetWidth, h = p.offsetHeight;
-  let top: number, left: number;
-  if (props.place === 'right-start') {
-    left = a.right + g + w <= vw - PAD ? a.right + g : a.left - g - w;
-    top = a.top;
-  } else {
-    const below = vh - a.bottom - g - PAD, above = a.top - g - PAD;
-    const up = props.place.startsWith('top') ? above >= h || above >= below : below < h && above > below;
-    top = up ? a.top - g - h : a.bottom + g;
-    left = props.place.endsWith('end') ? a.right - w : a.left;
-  }
-  left = Math.max(PAD, Math.min(left, vw - PAD - w));
-  top = Math.max(PAD, Math.min(top, vh - PAD - h));
-  style.value = { top: `${top}px`, left: `${left}px`, maxHeight: `${vh - 2 * PAD}px`, ...sized };
-}
+// 자리는 useAnchored(앵커가 사라지면 함께 닫는다)
+const { style, place } = useAnchored({ anchor: () => props.anchor, panel: el, place: () => props.place, gap: () => props.gap, match: () => props.match, onLost: () => emit('close') });
 
 function outside(e: MouseEvent) {
   if (props.manual || !el.value) return;
@@ -65,31 +43,14 @@ function onKey(e: KeyboardEvent) {
   emit('close');
 }
 
-let ro: ResizeObserver | null = null;
-let raf = 0;
-const reflow = () => {
-  cancelAnimationFrame(raf);
-  raf = requestAnimationFrame(place);
-};
 onMounted(() => {
   if (el.value) stack.push(el.value);
-  place();
-  ro = new ResizeObserver(reflow);
-  if (el.value) ro.observe(el.value);
-  if (props.anchor) ro.observe(props.anchor);
-  addEventListener('scroll', reflow, true);
-  addEventListener('resize', reflow);
   document.addEventListener('mousedown', outside, true);
   document.addEventListener('keydown', onKey, true);
 });
-watch(() => [props.anchor, props.place], reflow);
 onBeforeUnmount(() => {
   const i = el.value ? stack.indexOf(el.value) : -1;
   if (i >= 0) stack.splice(i, 1);
-  ro?.disconnect();
-  cancelAnimationFrame(raf);
-  removeEventListener('scroll', reflow, true);
-  removeEventListener('resize', reflow);
   document.removeEventListener('mousedown', outside, true);
   document.removeEventListener('keydown', onKey, true);
 });

@@ -423,6 +423,25 @@ body.resizing-y, body.resizing-y * { cursor: row-resize !important; user-select:
 .callout.acc { background: var(--acc-soft); }
 .callout.prop { background: var(--prop-soft); }
 
+/* 박스 언어(box.ts · systheme PRIMITIVES.md): 보이는 박스는 Surface 아니면 Panel.
+   Surface — 흐름 안에 붙어 자리를 차지한다(섹션·카드·이어 붙인 띠). 그림자 없이 바탕·테두리로만 선다.
+   Panel   — 겹쳐 뜬다. 자리를 차지하지 않고 앵커(useAnchored·Float)나 부모 층 기준으로 놓인다. 떠 있다는 것을 그림자로 말한다.
+   놓는 자리(position·top·left)는 이 클래스가 정하지 않는다. */
+.surface { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--n2); color: var(--ink1); }
+.surface.surface-subtle { background: var(--n1); }
+.surface.surface-inverse { border-color: transparent; background: var(--n4); }
+.surface.surface-connected { display: flex; align-items: stretch; overflow: hidden; border-radius: var(--radius-md); }
+.surface.surface-connected > * + * { border-left: 1px solid var(--line); }
+.panel { border: 1px solid var(--n4); background: var(--n2); color: var(--ink1); box-shadow: var(--shadow-menu); }
+.panel.panel-glass { background: color-mix(in srgb, var(--n2) 82%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+.panel.panel-overlay { display: flex; flex-direction: column; gap: 2px; padding: 6px; border-radius: var(--radius-lg); }
+.panel.panel-list { display: flex; flex-direction: column; gap: 1px; padding: 4px; border-radius: var(--radius-float); overflow-y: auto; }
+.panel.panel-compact { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: var(--radius-md); font-size: 11px; line-height: 16px; }
+.panel.panel-dialog { display: flex; flex-direction: column; border-radius: var(--radius-lg); box-shadow: var(--shadow-dialog); overflow: hidden; }
+.panel.panel-pill { display: inline-flex; align-items: center; gap: 8px; height: var(--control-height); padding: 0 8px 0 12px; border-radius: 999px; color: var(--ink2); font-size: 11.5px; white-space: nowrap; }
+button.panel.panel-pill { font: inherit; font-size: 11.5px; cursor: pointer; }
+button.panel.panel-pill:hover { color: var(--ink1); border-color: var(--ink3); }
+
 /* Popover · MenuLabel · MenuItem: / 메뉴 · 고르기 목록 */
 .popover { display: flex; flex-direction: column; gap: 1px; padding: 6px; border-radius: 10px; background: var(--n2); border: 1px solid var(--n4); box-shadow: 0 10px 28px rgb(0 0 0 / 0.4); }
 .menu-label { padding: 4px 8px; font-size: 11px; line-height: 16px; font-weight: 560; color: var(--ink3); }

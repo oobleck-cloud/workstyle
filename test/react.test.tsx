@@ -3,7 +3,7 @@ import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { Button, Checkbox, Segment, Select, Status, Stepper, Switch, Tabs, Tooltip } from '../src/react';
+import { Button, Checkbox, Panel, Segment, Select, Status, Stepper, Surface, Switch, Tabs, Tooltip } from '../src/react';
 
 // @ts-expect-error mjs 모듈
 import { prefixSelector, toReactCss } from '../scripts/react-css.mjs';
@@ -119,3 +119,19 @@ describe('React 킷', () => {
     vi.useRealTimers();
   });
 });
+
+describe('Surface · Panel', () => {
+  it('박스 언어 클래스에 ws- 를 붙이고 as 로 요소를 바꾼다', () => {
+    render(
+      <>
+        <Surface kind="connected" tone="subtle" data-t="s" />
+        <Panel as="button" shape="pill" className="mine" data-t="p">세션 사이 1개</Panel>
+      </>,
+    );
+    expect(document.querySelector('[data-t="s"]')!.className).toBe('ws-surface ws-surface-connected ws-surface-subtle');
+    const p = document.querySelector('[data-t="p"]')!;
+    expect(p.tagName).toBe('BUTTON');
+    expect(p.className).toBe('ws-panel ws-panel-solid ws-panel-pill mine');
+  });
+});
+

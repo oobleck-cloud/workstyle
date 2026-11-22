@@ -365,6 +365,20 @@ body.ws-resizing-y, body.ws-resizing-y * { cursor: row-resize !important; user-s
 .ws-callout > .ws-ic { padding-top: 2px; }
 .ws-callout.ws-acc { background: var(--acc-soft); }
 .ws-callout.ws-prop { background: var(--prop-soft); }
+.ws-surface { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--n2); color: var(--ink1); }
+.ws-surface.ws-surface-subtle { background: var(--n1); }
+.ws-surface.ws-surface-inverse { border-color: transparent; background: var(--n4); }
+.ws-surface.ws-surface-connected { display: flex; align-items: stretch; overflow: hidden; border-radius: var(--radius-md); }
+.ws-surface.ws-surface-connected > * + * { border-left: 1px solid var(--line); }
+.ws-panel { border: 1px solid var(--n4); background: var(--n2); color: var(--ink1); box-shadow: var(--shadow-menu); }
+.ws-panel.ws-panel-glass { background: color-mix(in srgb, var(--n2) 82%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+.ws-panel.ws-panel-overlay { display: flex; flex-direction: column; gap: 2px; padding: 6px; border-radius: var(--radius-lg); }
+.ws-panel.ws-panel-list { display: flex; flex-direction: column; gap: 1px; padding: 4px; border-radius: var(--radius-float); overflow-y: auto; }
+.ws-panel.ws-panel-compact { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: var(--radius-md); font-size: 11px; line-height: 16px; }
+.ws-panel.ws-panel-dialog { display: flex; flex-direction: column; border-radius: var(--radius-lg); box-shadow: var(--shadow-dialog); overflow: hidden; }
+.ws-panel.ws-panel-pill { display: inline-flex; align-items: center; gap: 8px; height: var(--control-height); padding: 0 8px 0 12px; border-radius: 999px; color: var(--ink2); font-size: 11.5px; white-space: nowrap; }
+button.ws-panel.ws-panel-pill { font: inherit; font-size: 11.5px; cursor: pointer; }
+button.ws-panel.ws-panel-pill:hover { color: var(--ink1); border-color: var(--ink3); }
 .ws-popover { display: flex; flex-direction: column; gap: 1px; padding: 6px; border-radius: 10px; background: var(--n2); border: 1px solid var(--n4); box-shadow: 0 10px 28px rgb(0 0 0 / 0.4); }
 .ws-menu-label { padding: 4px 8px; font-size: 11px; line-height: 16px; font-weight: 560; color: var(--ink3); }
 .ws-menu-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 8px; border-radius: 6px; text-align: left; color: var(--ink1); }
