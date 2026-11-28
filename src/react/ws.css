@@ -420,6 +420,17 @@ select.ws-select { appearance: none; padding-right: 26px; background-image: url(
 .ws-breadcrumb > *:hover { color: var(--ink1); }
 .ws-breadcrumb > * + *::before { content: "›"; margin-right: 4px; color: var(--ink3); }
 .ws-breadcrumb > [aria-current="page"] { color: var(--ink2); }
+.ws-tag { display: inline-block; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 1px 8px; border-radius: 10px; font-size: 11.5px; line-height: 18px; background: var(--tag-gray-bg); color: var(--tag-gray); }
+.ws-tag.ws-gray { background: var(--tag-gray-bg); color: var(--tag-gray); }
+.ws-tag.ws-brown { background: var(--tag-brown-bg); color: var(--tag-brown); }
+.ws-tag.ws-orange { background: var(--tag-orange-bg); color: var(--tag-orange); }
+.ws-tag.ws-yellow { background: var(--tag-yellow-bg); color: var(--tag-yellow); }
+.ws-tag.ws-green { background: var(--tag-green-bg); color: var(--tag-green); }
+.ws-tag.ws-blue { background: var(--tag-blue-bg); color: var(--tag-blue); }
+.ws-tag.ws-purple { background: var(--tag-purple-bg); color: var(--tag-purple); }
+.ws-tag.ws-pink { background: var(--tag-pink-bg); color: var(--tag-pink); }
+.ws-tag.ws-red { background: var(--tag-red-bg); color: var(--tag-red); }
+.ws-tag.ws-teal { background: var(--tag-teal-bg); color: var(--tag-teal); }
 .ws-chip { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 12px; border: 1px solid var(--line); font-size: 11px; line-height: 16px; font-weight: 450; color: var(--ink2); white-space: nowrap; }
 .ws-chip:hover { border-color: var(--n4); color: var(--ink1); }
 .ws-chip[aria-pressed="true"] { border-color: var(--acc-soft); background: var(--acc-soft); color: var(--acc); }
