@@ -35,4 +35,25 @@
   --area-hi: var(--land-hi);
   --outline: var(--edge);
   --on-acc: #ffffff;
+  /* 꼬리표(고르기 값) 색: 노션 9색(Seed 편집기 글·블록 색과 같은 이름·차례·값)과 예전 값의 teal. 글자는 --tag-이름, 바탕은 --tag-이름-bg */
+  --tag-gray: #d4d4d4;
+  --tag-gray-bg: rgb(127 127 127 / 0.22);
+  --tag-brown: #e3c9b6;
+  --tag-brown-bg: rgb(150 100 70 / 0.3);
+  --tag-orange: #f5c08e;
+  --tag-orange-bg: rgb(220 120 40 / 0.28);
+  --tag-yellow: #f2dc8a;
+  --tag-yellow-bg: rgb(210 170 40 / 0.28);
+  --tag-green: #a6e3bd;
+  --tag-green-bg: rgb(60 160 100 / 0.28);
+  --tag-blue: #a9cdf7;
+  --tag-blue-bg: rgb(60 130 220 / 0.28);
+  --tag-purple: #d3bdf5;
+  --tag-purple-bg: rgb(140 90 210 / 0.28);
+  --tag-pink: #f3b5d6;
+  --tag-pink-bg: rgb(210 80 150 / 0.28);
+  --tag-red: #f5aeae;
+  --tag-red-bg: rgb(220 70 70 / 0.28);
+  --tag-teal: #9fe0dc;
+  --tag-teal-bg: rgb(40 160 160 / 0.28);
 }
