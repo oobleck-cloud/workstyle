@@ -126,8 +126,9 @@ textarea.ws-input { height: auto; padding: 6px 8px; resize: none; }
 .ws-menu-anchor { position: relative; }
 .ws-menu-anchor > summary { list-style: none; }
 .ws-menu-anchor > summary::-webkit-details-marker { display: none; }
-.ws-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 3; min-width: 180px; padding: 4px; display: flex; flex-direction: column; gap: 2px;
-  background: var(--n2); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 12px 32px rgb(0 0 0 / 0.45); }
+.ws-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 3; min-width: 180px; padding: 5px; display: flex; flex-direction: column; gap: 1px;
+  background: var(--float-bg); border: 1px solid var(--float-edge); border-radius: var(--radius-menu); box-shadow: var(--float-shadow);
+  -webkit-backdrop-filter: var(--float-blur); backdrop-filter: var(--float-blur); }
 .ws-menu .ws-btn { justify-content: flex-start; width: 100%; }
 .ws-menu form { display: block; }
 .ws-island { background: var(--n1); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
@@ -266,9 +267,9 @@ textarea.ws-input { height: auto; padding: 6px 8px; resize: none; }
 .ws-tabstrip .ws-fade.ws-right { right: 0; background: linear-gradient(270deg, var(--n0), transparent); }
 .ws-doc-tab { flex-shrink: 0; }
 .ws-doc-tab > button { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ws-menu-pop { position: fixed; z-index: var(--z-float); min-width: 220px; max-height: 60vh; overflow-y: auto; padding: 4px; display: flex; flex-direction: column; gap: 1px; background: var(--n2); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
-.ws-mi { display: flex; align-items: center; gap: 8px; height: 28px; flex-shrink: 0; padding: 0 10px; border: 0; border-radius: 4px; background: transparent; color: var(--ink1); text-align: left; font: inherit; cursor: pointer; }
-.ws-mi:hover:not(:disabled) { background: var(--n3); }
+.ws-menu-pop { position: fixed; z-index: var(--z-float); min-width: 220px; max-height: 60vh; overflow-y: auto; padding: 5px; display: flex; flex-direction: column; gap: 1px; background: var(--float-bg); border: 1px solid var(--float-edge); border-radius: var(--radius-menu); box-shadow: var(--float-shadow); -webkit-backdrop-filter: var(--float-blur); backdrop-filter: var(--float-blur); }
+.ws-mi { display: flex; align-items: center; gap: 8px; height: var(--menu-row); flex-shrink: 0; padding: 0 9px; border: 0; border-radius: 8px; background: transparent; color: var(--ink1); text-align: left; font: inherit; cursor: pointer; }
+.ws-mi:hover:not(:disabled) { background: var(--float-hover); }
 .ws-mi:disabled { color: var(--ink3); cursor: default; }
 .ws-mi[aria-current="true"] { color: var(--acc); }
 .ws-mi.ws-danger { color: var(--bad); }
@@ -371,7 +372,7 @@ body.ws-resizing-y, body.ws-resizing-y * { cursor: row-resize !important; user-s
 .ws-surface.ws-surface-connected { display: flex; align-items: stretch; overflow: hidden; border-radius: var(--radius-md); }
 .ws-surface.ws-surface-connected > * + * { border-left: 1px solid var(--line); }
 .ws-panel { border: 1px solid var(--n4); background: var(--n2); color: var(--ink1); box-shadow: var(--shadow-menu); }
-.ws-panel.ws-panel-glass { background: color-mix(in srgb, var(--n2) 82%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+.ws-panel.ws-panel-glass { background: var(--float-bg); border-color: var(--float-edge); -webkit-backdrop-filter: var(--float-blur); backdrop-filter: var(--float-blur); }
 .ws-panel.ws-panel-overlay { display: flex; flex-direction: column; gap: 2px; padding: 6px; border-radius: var(--radius-lg); }
 .ws-panel.ws-panel-list { display: flex; flex-direction: column; gap: 1px; padding: 4px; border-radius: var(--radius-float); overflow-y: auto; }
 .ws-panel.ws-panel-compact { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: var(--radius-md); font-size: 11px; line-height: 16px; }
@@ -379,10 +380,12 @@ body.ws-resizing-y, body.ws-resizing-y * { cursor: row-resize !important; user-s
 .ws-panel.ws-panel-pill { display: inline-flex; align-items: center; gap: 8px; height: var(--control-height); padding: 0 8px 0 12px; border-radius: 999px; color: var(--ink2); font-size: 11.5px; white-space: nowrap; }
 button.ws-panel.ws-panel-pill { font: inherit; font-size: 11.5px; cursor: pointer; }
 button.ws-panel.ws-panel-pill:hover { color: var(--ink1); border-color: var(--ink3); }
-.ws-popover { display: flex; flex-direction: column; gap: 1px; padding: 6px; border-radius: 10px; background: var(--n2); border: 1px solid var(--n4); box-shadow: 0 10px 28px rgb(0 0 0 / 0.4); }
+.ws-popover { display: flex; flex-direction: column; gap: 1px; padding: 5px; border-radius: var(--radius-menu); background: var(--float-bg); border: 1px solid var(--float-edge); box-shadow: var(--float-shadow); -webkit-backdrop-filter: var(--float-blur); backdrop-filter: var(--float-blur); }
+:is(.ws-popover, .ws-menu, .ws-menu-pop, .ws-panel-glass) { --ink3: var(--ink2); }
+:is(.ws-popover, .ws-menu, .ws-menu-pop) .ws-kbd { margin-left: auto; height: auto; padding: 0; background: none; color: var(--ink2); font-size: 11px; font-weight: 450; }
 .ws-menu-label { padding: 4px 8px; font-size: 11px; line-height: 16px; font-weight: 560; color: var(--ink3); }
-.ws-menu-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 8px; border-radius: 6px; text-align: left; color: var(--ink1); }
-.ws-menu-item:hover { background: var(--n3); }
+.ws-menu-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: var(--menu-row); padding: 3px 9px; border-radius: 8px; text-align: left; color: var(--ink1); }
+.ws-menu-item:hover { background: var(--float-hover); }
 .ws-menu-item[aria-selected="true"] { background: var(--sel); }
 .ws-menu-item > .ws-mark { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 6px; background: var(--n3); }
 .ws-menu-item > .ws-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }

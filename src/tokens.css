@@ -37,4 +37,17 @@
   --focus-ring: 0 0 0 3px rgba(99, 160, 241, 0.16);
   --shadow-menu: 0 12px 32px rgba(0, 0, 0, 0.45);
   --shadow-dialog: 0 24px 64px rgba(0, 0, 0, 0.5);
+  /* 떠 있는 판 재질(메뉴 · 팝오버 · 우클릭 메뉴, 워크벤치 「화면별 리퀴드글래스 적용안」 6판 — 맥 메모 앱 메뉴를 재어 잡음):
+     짙은 회색 흐린 비침 + 얇은 밝은 테두리. 90% 는 흰 바탕 위에서도 ink2 글이 4.5:1 을 넘는 값(흰 위 합성 ≈ #464646).
+     「투명도 줄이기」는 불투명, 「대비 높이기」는 96% */
+  --float-bg: rgb(50 50 50 / 0.9);
+  --float-edge: rgb(255 255 255 / 0.14);
+  --float-blur: blur(24px) saturate(1.8);
+  --float-shadow: 0 10px 30px rgb(0 0 0 / 0.45), 0 0 0 0.5px rgb(0 0 0 / 0.6);
+  --float-hover: rgb(255 255 255 / 0.1);
+  --radius-menu: 14px;
+  --menu-row: 24px;
+  --menu-width: 265px;
 }
+@media (prefers-contrast: more) { :root { --float-bg: rgb(50 50 50 / 0.96); --float-edge: rgb(255 255 255 / 0.3); } }
+@media (prefers-reduced-transparency: reduce) { :root { --float-bg: rgb(50 50 50); --float-blur: none; } }
