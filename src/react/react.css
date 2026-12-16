@@ -6,6 +6,8 @@
   --radius-md: 6px;
   --radius-float: 8px;
   --radius-lg: 10px;
+  --radius-control: 6px;
+  --radius-control-inner: 4px;
   --control-height: 28px;
   --focus-ring: 0 0 0 3px rgba(99, 160, 241, 0.16);
   --shadow-menu: 0 12px 32px rgba(0, 0, 0, 0.45);
