@@ -4,7 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'rea
 import { cx } from './cx';
 import { Float } from './Float';
 import { Icon } from './Icon';
-import { MenuItem } from './parts';
+import { MenuItem, Popover } from './parts';
 import type { IconName } from '../icons';
 
 export type SelectOption = { value: string; label: string; disabled?: boolean; desc?: string; icon?: IconName; keywords?: string[] };
@@ -86,7 +86,7 @@ export function Select({ options, value, onChange, onOpenChange, placeholder = '
       </button>
       {open && (
         <Float anchor={btn.current} match="min" onClose={() => setOpen(false)}>
-          <div className="ws-popover" role="listbox" id={listId} onKeyDown={onKey}>
+          <Popover id={listId} onKeyDown={onKey}>
             {searchable && (
               <input className="ws-input" autoFocus value={q} placeholder="찾기" aria-label="찾기" onChange={(e) => setQ(e.target.value)} style={{ marginBottom: 4 }} />
             )}
@@ -106,7 +106,7 @@ export function Select({ options, value, onChange, onOpenChange, placeholder = '
               </MenuItem>
             ))}
             {!shown.length && <div className="ws-list-empty">없음</div>}
-          </div>
+          </Popover>
         </Float>
       )}
     </>

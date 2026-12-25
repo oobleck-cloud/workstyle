@@ -4,7 +4,9 @@ export { cx } from './cx';
 export { Icon, type IconProps } from './Icon';
 export { Float, type FloatProps, type FloatPlace } from './Float';
 export { Surface, Panel, type SurfaceProps, type PanelProps } from './Box';
-export type { SurfaceKind, SurfaceTone, PanelAppearance, PanelShape } from '../box';
+export { Material, type MaterialProps } from './Material';
+export { GLASS_KINDS, type GlassKind } from '../glass/recipe';
+export type { SurfaceKind, SurfaceTone, MaterialKind, PanelShape } from '../box';
 export {
   Button,
   IconButton,
@@ -28,6 +30,7 @@ export {
   type SwitchProps,
   type BadgeTone,
   type MenuItemProps,
+  type PopoverProps,
 } from './parts';
 export {
   Segment,

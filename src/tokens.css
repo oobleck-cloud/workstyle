@@ -1,6 +1,8 @@
 /* Workstyle 디자인 시스템 판 eb12e334 (p-axpy07 exports/tokens.json, 다크 하나).
    sea·land·land-hi·edge·on-acc 는 라이브러리 이름이고, void·area·area-hi·outline 은 같은 값의 예전 이름이다. */
 @import './colors.css';
+@import './material.css';
+@import './motion.css';
 @font-face{font-family:"Pretendard Variable";src:url(/fonts/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-style:normal;font-display:swap}
 :root{
   --space-2: 2px;
@@ -31,6 +33,7 @@
   --pane-right: 280px;
   --pane-bottom: 256px;
   /* 모션(유동 UI 공리 A5): 실제 지속 시간은 거리에서 나오고 이 셋 사이로 자른다. motion.ts 와 같은 값 */
+  --z-float: 1000; /* 떠 있는 층. 앱이 층을 따로 나누면 덮어쓴다 */
   --m-swift: 120ms;
   --m-move: 200ms;
   --m-enter: 260ms;

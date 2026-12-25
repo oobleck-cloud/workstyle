@@ -1,10 +1,12 @@
-// ds.css → src/react/ws.css: React 킷용으로 모든 클래스에 ws- 를 붙이고, 요소만 고른 규칙(button·svg·*)은 .ws-scope 안으로 가둔다.
+// glass.css + ds.css → src/react/ws.css: React 킷용으로 모든 클래스에 ws- 를 붙이고, 요소만 고른 규칙(button·svg·*)은 .ws-scope 안으로 가둔다.
 // Tailwind 같은 다른 스타일을 쓰는 앱(MVOS)에서 .row·.grow·.btn 이 겹치지 않게 하려는 것. 손으로 고치지 말고 `node scripts/react-css.mjs` 로 다시 만든다(--check 는 어긋났는지만 본다).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
-const SRC = here('../src/ds.css');
+// ds.css 가 맨 앞에서 glass.css 를 불러오므로 그 차례대로 잇는다
+const SRC = ['../src/glass.css', '../src/ds.css'].map(here);
+export const source = () => SRC.map((f) => readFileSync(f, 'utf8')).join('\n').replace(/^@import .*$/gm, '');
 const OUT = here('../src/react/ws.css');
 
 export function prefixSelector(sel) {
@@ -71,12 +73,12 @@ export function toReactCss(css) {
   return `@layer base {\n${base}}\n@layer components {\n${out}}\n`;
 }
 
-const HEADER = '/* 만든 파일: scripts/react-css.mjs 가 ../ds.css 에서 만든다. 손으로 고치지 않는다. 모든 클래스에 ws- 가 붙고, 요소 규칙은 .ws-scope 안에서만 걸린다. 요소 규칙은 @layer base, 부품은 @layer components(Tailwind 유틸리티가 이긴다). */\n';
+const HEADER = '/* 만든 파일: scripts/react-css.mjs 가 ../glass.css 와 ../ds.css 에서 만든다. 손으로 고치지 않는다. 모든 클래스에 ws- 가 붙고, 요소 규칙은 .ws-scope 안에서만 걸린다. 요소 규칙은 @layer base, 부품은 @layer components(Tailwind 유틸리티가 이긴다). */\n';
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const next = HEADER + toReactCss(readFileSync(SRC, 'utf8'));
+  const next = HEADER + toReactCss(source());
   if (process.argv.includes('--check')) {
     const cur = readFileSync(OUT, 'utf8');
-    if (cur !== next) { console.error('src/react/ws.css 가 ds.css 와 어긋남: node scripts/react-css.mjs'); process.exit(1); }
+    if (cur !== next) { console.error('src/react/ws.css 가 glass.css · ds.css 와 어긋남: node scripts/react-css.mjs'); process.exit(1); }
   } else writeFileSync(OUT, next);
 }

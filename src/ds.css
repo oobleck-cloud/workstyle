@@ -1,3 +1,4 @@
+@import './glass.css';
 /* 워크벤치 화면 부품 스타일. 폴더 디자인 시스템은 Workstyle 판 eb12e334이고, 버튼·FilterChip·IconShortcut 변형은 그 부품과 같다.
    처음 부품은 Seed Studio(world/studio globals.css)에서 포크했고, 그 뒤에 더한 것도 출처를 나누지 않고 쓰임새별로 둔다(10-24 사람: 「워크벤치 부품 · seed 부품을 구분할 필요는 없다」).
    이름은 라이브러리 부품 이름을 케밥으로(SpacePill → .space-pill), 변형은 aria 속성이나 수식어 클래스로. 토큰은 tokens.css(같은 이름 --n0 …).
@@ -448,7 +449,7 @@ button.panel.panel-pill:hover { color: var(--ink1); border-color: var(--ink3); }
 /* 떠 있는 판은 뒤가 비쳐 밝은 바탕(흰 문서) 위에 뜨면 ink3 글이 3.3:1 로 떨어진다: 판 안의 흐린 글은 ink2 로 올린다(흰 위에서도 4.65:1) */
 :is(.popover, .menu, .menu-pop, .panel-glass) { --ink3: var(--ink2); }
 /* 떠 있는 판 안의 단축키는 상자 없이 오른쪽 끝 글자로(맥 메뉴처럼) */
-:is(.popover, .menu, .menu-pop) .kbd { margin-left: auto; height: auto; padding: 0; background: none; color: var(--ink2); font-size: 11px; font-weight: 450; }
+:is(.popover, .mat-popover, .menu, .menu-pop) .kbd { margin-left: auto; height: auto; padding: 0; background: none; color: var(--ink2); font-size: 11px; font-weight: 450; }
 .menu-label { padding: 4px 8px; font-size: 11px; line-height: 16px; font-weight: 560; color: var(--ink3); }
 .menu-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: var(--menu-row); padding: 3px 9px; border-radius: 8px; text-align: left; color: var(--ink1); }
 .menu-item:hover { background: var(--float-hover); }

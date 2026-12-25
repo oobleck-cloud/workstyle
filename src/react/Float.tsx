@@ -41,7 +41,7 @@ export function Float({ anchor, place = 'bottom-start', gap = 6, match, manual, 
     const sized: CSSProperties = match === 'width' ? { width: a.width } : match === 'min' ? { minWidth: a.width } : {};
     Object.assign(p.style, { width: sized.width ? `${a.width}px` : '', minWidth: sized.minWidth ? `${a.width}px` : '', maxHeight: `${vh - 2 * PAD}px` });
     const w = p.offsetWidth, h = p.offsetHeight;
-    const { top, left } = placeBox(a, w, h, place, gap, vw, vh);
+    const { top, left } = placeBox(a, { w, h }, place, gap, { w: vw, h: vh });
     setPos({ top, left, maxHeight: vh - 2 * PAD, ...sized });
   }, [anchor, place, gap, match]);
 

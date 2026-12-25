@@ -1,0 +1,25 @@
+/* 유리 토큰(canvas 의 glass 컬렉션과 이름 · 값이 같다. 값을 바꾸면 둘 다). 재질의 굴절 · 흐림 값은 glass/recipe.ts 에 있고,
+   여기의 바탕 · 흐림은 굴절을 걸지 못하는 곳(Chromium 이 아닌 브라우저, 「투명도 줄이기」, 「대비 높이기」)에서 쓴다 */
+:root {
+  --glass-panel: rgb(32 32 36 / 0.74);
+  --glass-chip: rgb(30 30 34 / 0.5);
+  --glass-on-scene: rgb(32 32 36 / 0.42);
+  --glass-edge-light: rgb(255 255 255 / 0.3);
+  --glass-quiet: rgb(255 255 255 / 0.14);
+  --glass-track: rgb(255 255 255 / 0.22);
+  --glass-blur-panel: blur(24px) saturate(1.7) brightness(0.62);
+  --glass-blur-chip: blur(10px) saturate(1.6) brightness(0.58);
+  --glass-radius-panel: 18px;
+  --glass-radius-card: 26px;
+  /* 유리 위의 글 · 강조와, 유리 판 안의 불투명한 단추 */
+  --glass-ink: #fff;
+  --glass-accent: #ffc857;
+  --glass-solid: #f4f2ed;
+  --glass-solid-ink: #141414;
+}
+@media (prefers-contrast: more) {
+  :root { --glass-panel: rgb(32 32 36 / 0.96); --glass-chip: rgb(30 30 34 / 0.96); --glass-on-scene: rgb(32 32 36 / 0.96); --glass-edge-light: rgb(255 255 255 / 0.7); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass-panel: rgb(32 32 36); --glass-chip: rgb(30 30 34); --glass-on-scene: rgb(32 32 36); --glass-blur-panel: none; --glass-blur-chip: none; }
+}
