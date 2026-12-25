@@ -1,0 +1,77 @@
+/* 유리 부품. 재질 유리(Material.vue · react/Material.tsx)와 떠 있는 부품의 치수. 유리는 스프링과 곡선으로 움직이고 steps() 를 쓰지 않는다.
+   mat-* 는 재질, kit-* 는 ds.css 에 없던 부품이다. React 킷용(ws- 를 붙인 것)은 scripts/react-css.mjs 가 만든다 */
+/* 재질 유리. 클래스를 두 번 적는 까닭: 킷 부품의 제 바탕(.panel · .island · .btn …)을 이긴다.
+   안의 회색 단계는 비치는 흰색으로 바꾼다. 불투명한 덩어리가 유리 위에 뜨지 않는다 */
+.mat-glass.mat-glass {
+  --ink1: #fff; --ink2: rgb(255 255 255 / 0.86); --ink3: rgb(255 255 255 / 0.78);
+  --n2: var(--glass-quiet); --n3: var(--glass-quiet); --n4: var(--glass-track); --line: var(--glass-quiet); --sel: var(--glass-track);
+  color: var(--glass-ink); background: var(--glass-panel); border: 1px solid var(--glass-edge-light);
+  -webkit-backdrop-filter: var(--glass-blur-panel); backdrop-filter: var(--glass-blur-panel);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 12px 32px rgb(5 7 26 / 0.4);
+}
+.mat-glass.mat-thin {
+  background: var(--glass-on-scene); text-shadow: 0 1px 3px rgb(13 16 48 / 0.7);
+  -webkit-backdrop-filter: var(--glass-blur-chip); backdrop-filter: var(--glass-blur-chip);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 8px 24px rgb(5 7 26 / 0.35);
+}
+.mat-glass.panel.panel-overlay { gap: 4px; padding: 18px; border-radius: var(--glass-radius-panel); font-size: 13px; line-height: 20px; }
+.kit-panel-title { margin: 0; font-size: 15px; line-height: 22px; font-weight: 600; }
+.mat-popover { display: flex; flex-direction: column; gap: 1px; padding: 5px; border-radius: var(--radius-menu); }
+.island.mat-glass, .kit-palette { overflow: clip; overflow-clip-margin: 1px; } /* 광택은 테두리까지 덮는다 */
+
+/* 유리 단추. lg 는 장면 위의 할 일 하나 */
+.btn.mat-glass { border-radius: 999px; font-weight: 600; transition: scale var(--m-move) var(--spring-bouncy), background-color var(--m-swift) var(--m-ease), border-color var(--m-swift) var(--m-ease); }
+.btn.mat-glass.lg { height: 52px; padding: 0 32px; font-size: 16px; line-height: 24px; }
+.btn.mat-glass:hover:not(:disabled) { background: var(--glass-chip); border-color: var(--glass-ink); }
+.btn.mat-glass:disabled { color: inherit; opacity: 0.5; box-shadow: none; }
+
+.kit-solid-button { appearance: none; margin: 0; border: 0; font: inherit; color: inherit; cursor: pointer; }
+:is(.btn.mat-glass, .kit-solid-button):focus-visible { outline: 3px solid var(--glass-accent); outline-offset: 3px; }
+.kit-solid-button { white-space: nowrap; font-weight: 600; transition: scale var(--m-move) var(--spring-bouncy), background-color var(--m-swift) var(--m-ease); }
+:is(.btn.mat-glass, .kit-solid-button):active:not(:disabled) { scale: 0.97; transition-duration: var(--m-swift); transition-timing-function: var(--spring-snappy); }
+.kit-solid-button:disabled { cursor: default; }
+.kit-solid-button { height: 44px; padding: 0 22px; border-radius: 8px; font-size: 15px; line-height: 44px; color: var(--glass-solid-ink); background: var(--glass-solid); }
+.kit-solid-button:hover:not(:disabled) { background: #fff; }
+.kit-solid-button.quiet { color: var(--glass-ink); background: var(--glass-quiet); }
+.kit-solid-button.quiet:hover:not(:disabled) { background: var(--glass-track); }
+.kit-solid-button:disabled { opacity: 0.5; }
+
+/* 떠 있는 부품(canvas 의 Toast · CommandPalette · AgentIsland 와 치수가 같다) */
+.kit-toast { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: 340px; max-width: 100%; padding: 10px 12px; border: 1px solid var(--n4); border-radius: 10px; background: var(--n3); color: var(--ink1); font-size: 12px; line-height: 18px; }
+.kit-toast.bad { background: var(--bad-soft); }
+.kit-toast > .text { flex: 1; min-width: 0; }
+.kit-toast > .act { padding: 0; border: 0; background: none; font: inherit; font-weight: 560; color: var(--acc); cursor: pointer; }
+.kit-toast.mat-glass > .act { color: var(--glass-accent); }
+.kit-palette { display: flex; flex-direction: column; box-sizing: border-box; width: 520px; max-width: 100%; border: 1px solid var(--line); border-radius: 12px; background: var(--n1); color: var(--ink1); }
+.kit-palette > .find { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+.kit-palette > .find > input { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: 15px; line-height: 24px; }
+.kit-palette > .find > .scope, .kit-palette > .foot { font-size: 11px; line-height: 16px; font-weight: 450; color: var(--ink3); }
+.kit-palette > .list { display: flex; flex-direction: column; gap: 1px; padding: 6px; overflow-y: auto; }
+.kit-palette > .foot { display: flex; align-items: center; min-height: 32px; margin: 0; padding: 0 16px; border-top: 1px solid var(--line); }
+.kit-agent { display: inline-flex; align-items: center; gap: 10px; box-sizing: border-box; height: 40px; padding: 0 6px 0 10px; border: 1px solid var(--line); border-radius: 20px; background: var(--n2); color: var(--ink1); font-size: 12px; line-height: 18px; white-space: nowrap; }
+.kit-agent > .face { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: var(--acc-soft); font-size: 11px; font-weight: 600; }
+.kit-agent > .did { color: var(--ink3); }
+.kit-agent > .track { width: 80px; height: 4px; border-radius: 2px; background: var(--n3); overflow: hidden; }
+.kit-agent > .track > i { display: block; height: 100%; background: var(--acc); }
+.kit-agent.mat-glass > .track > i { background: var(--glass-accent); }
+.kit-agent.mat-glass > .face { background: var(--glass-track); }
+
+/* 굴절과 광택(glass/attach.ts). 걸리면 불투명한 바탕 · 테 · 안쪽 빛 대신 셈한 유리를 쓴다 */
+.mat-film { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.mat-glass > .mat-film { inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); display: none; }
+.lensed > .mat-film { display: block; }
+.mat-glass.lensed, .btn.mat-glass.lensed:hover:not(:disabled) { position: relative; border-color: transparent; background: none; -webkit-backdrop-filter: var(--mat-lens); backdrop-filter: var(--mat-lens); }
+.mat-glass.lensed { box-shadow: 0 12px 26px rgb(0 0 0 / 0.42); }
+.mat-thin.lensed { box-shadow: 0 8px 18px rgb(0 0 0 / 0.5); }
+.btn.mat-glass.lensed:hover:not(:disabled) { background: rgb(204 219 255 / 0.1); }
+
+/* 눌림(HIG 「Liquid Glass 제어는 누르면 반응한다」): 떠 있는 작은 제어 · 주 단추는 누르는 동안 0.97 로 살짝 줄고, 손을 떼면 튐 있게 돌아온다
+   (누를 때는 snappy 로 빨리, 놓을 때는 bouncy 로 「물건」처럼). transform 대신 scale 속성이라 자리 옮김과 겹치지 않는다.
+   :where 로 우선순위 0 이라 앱이 따로 정한 전이가 이긴다. 큰 판(메뉴 · 카드)은 줄이지 않는다 */
+:where(.btn.primary, button.panel-pill) { transition: scale var(--m-move) var(--spring-bouncy); }
+:where(.btn.primary, button.panel-pill):active:not(:disabled) { scale: 0.97; transition-duration: var(--m-swift); transition-timing-function: var(--spring-snappy); }
+@media (prefers-reduced-motion: reduce) {
+  :where(.btn.primary, button.panel-pill):active { scale: none; }
+  :is(.btn.mat-glass, .kit-solid-button) { transition: none; }
+  :is(.btn.mat-glass, .kit-solid-button):active:not(:disabled) { scale: none; }
+}

@@ -1,6 +1,8 @@
 /* Workstyle React 킷 스타일. 색(../colors.css)과 ws- 를 붙인 부품 스타일(ws.css)을 불러온다.
    부품 규칙은 @layer components 라 Tailwind 유틸리티(className)가 이긴다. Tailwind 테마와 겹치는 --radius-* 같은 이름은 :root 가 아니라 .ws-scope 안에만 둔다. 글꼴(Pretendard)은 앱이 싣는다. */
 @import '../colors.css';
+@import '../material.css';
+@import '../motion.css';
 @import './ws.css';
 .ws-scope {
   --radius-md: 6px;
@@ -16,7 +18,18 @@
   --m-move: 200ms;
   --m-ease: cubic-bezier(0.2, 0, 0, 1);
   --z-float: 1000;
+  /* 떠 있는 판(../tokens.css 와 같은 값) */
+  --float-bg: rgb(50 50 50 / 0.9);
+  --float-edge: rgb(255 255 255 / 0.14);
+  --float-blur: blur(24px) saturate(1.8);
+  --float-shadow: 0 10px 30px rgb(0 0 0 / 0.45), 0 0 0 0.5px rgb(0 0 0 / 0.6);
+  --float-hover: rgb(255 255 255 / 0.1);
+  --radius-menu: 14px;
+  --menu-row: 24px;
+  --menu-width: 265px;
 }
+@media (prefers-contrast: more) { .ws-scope { --float-bg: rgb(50 50 50 / 0.96); --float-edge: rgb(255 255 255 / 0.3); } }
+@media (prefers-reduced-transparency: reduce) { .ws-scope { --float-bg: rgb(50 50 50); --float-blur: none; } }
 @layer components {
 .ws-float { position: fixed; z-index: var(--z-float); overflow: auto; background: transparent; height: auto; }
 .ws-checkbox[aria-checked="mixed"] { border-color: var(--acc-fill); background: var(--acc-fill); }

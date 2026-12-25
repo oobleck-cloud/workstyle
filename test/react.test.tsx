@@ -3,10 +3,9 @@ import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { Button, Checkbox, Panel, Segment, Select, Status, Stepper, Surface, Switch, Tabs, Tooltip } from '../src/react';
+import { Button, Checkbox, Panel, Popover, Segment, Select, Status, Stepper, Surface, Switch, Tabs, Tooltip } from '../src/react';
 
-// @ts-expect-error mjs 모듈
-import { prefixSelector, toReactCss } from '../scripts/react-css.mjs';
+import { prefixSelector, source, toReactCss } from '../scripts/react-css.mjs';
 
 // 워크벤치(happy-dom·react 를 이미 씀)가 이 패키지를 링크로 받을 때 새 개발 의존이 늘지 않게 testing-library 없이 그린다
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -42,10 +41,11 @@ describe('ws.css 만들기', () => {
     expect(toReactCss('@media (x) { .a > .b { color: red; } }')).toContain('.ws-a > .ws-b { color: red; }');
     expect(toReactCss('.a { background: url("data:x.svg"); }')).toContain('url("data:x.svg")');
   });
-  it('src/react/ws.css 가 ds.css 와 맞다', async () => {
-    const ds = readFileSync(resolve(__dirname, '../src/ds.css'), 'utf8');
+  it('src/react/ws.css 가 glass.css · ds.css 와 맞다', async () => {
     const ws = readFileSync(resolve(__dirname, '../src/react/ws.css'), 'utf8');
-    expect(ws.endsWith(toReactCss(ds))).toBe(true);
+    expect(ws.endsWith(toReactCss(source()))).toBe(true);
+    expect(ws).not.toContain('@import');
+    expect(ws).toContain('.ws-mat-glass.ws-mat-glass {');
   });
 });
 
@@ -125,13 +125,22 @@ describe('Surface · Panel', () => {
     render(
       <>
         <Surface kind="connected" tone="subtle" data-t="s" />
-        <Panel as="button" shape="pill" className="mine" data-t="p">세션 사이 1개</Panel>
+        <Panel as="button" shape="pill" material="solid" className="mine" data-t="p">세션 사이 1개</Panel>
       </>,
     );
     expect(document.querySelector('[data-t="s"]')!.className).toBe('ws-surface ws-surface-connected ws-surface-subtle');
     const p = document.querySelector('[data-t="p"]')!;
     expect(p.tagName).toBe('BUTTON');
     expect(p.className).toBe('ws-panel ws-panel-solid ws-panel-pill mine');
+  });
+  it('떠 있는 부품은 유리가 기본이고, solid 를 주면 유리를 걸지 않는다', () => {
+    render(<><Panel shape="list" /><Popover label="그룹" /></>);
+    expect(document.querySelectorAll('.ws-mat-glass > .ws-mat-film')).toHaveLength(2);
+    expect(document.querySelector('.ws-mat-popover')).not.toBeNull();
+    render(<div data-t="solid"><Panel material="solid" /><Popover material="solid" /></div>);
+    const solid = document.querySelector('[data-t="solid"]')!;
+    expect(solid.querySelectorAll('.ws-mat-glass, .ws-mat-film')).toHaveLength(0);
+    expect(solid.querySelector('.ws-popover')).not.toBeNull();
   });
 });
 

@@ -5,6 +5,8 @@
 export type Place = 'bottom-start' | 'bottom-end' | 'bottom-center' | 'top-start' | 'top-end' | 'top-center' | 'right-start' | 'over-start' | 'over-end';
 export type AnchorRect = Pick<DOMRect, 'top' | 'bottom' | 'left' | 'right' | 'width'>;
 
+export type Size = { w: number; h: number };
+
 export const PAD = 8;
 
 function across(a: AnchorRect, w: number, place: Place) {
@@ -13,7 +15,8 @@ function across(a: AnchorRect, w: number, place: Place) {
   return a.left;
 }
 
-export function placeBox(a: AnchorRect, w: number, h: number, place: Place, gap: number, vw: number, vh: number): { top: number; left: number } {
+export function placeBox(a: AnchorRect, { w, h }: Size, place: Place, gap: number, view: Size): { top: number; left: number } {
+  const { w: vw, h: vh } = view;
   let top: number, left: number;
   if (place === 'right-start') {
     left = a.right + gap + w <= vw - PAD ? a.right + gap : a.left - gap - w;

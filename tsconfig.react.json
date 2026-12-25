@@ -1,5 +1,6 @@
 {
   "extends": "./tsconfig.json",
-  "compilerOptions": { "jsx": "react-jsx", "types": [] },
-  "include": ["src/react", "src/icons.ts", "test"]
+  "compilerOptions": { "jsx": "react-jsx", "allowJs": true, "checkJs": false },
+  "include": ["src/react", "test/*.tsx"],
+  "exclude": []
 }

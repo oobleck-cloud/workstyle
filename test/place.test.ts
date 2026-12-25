@@ -4,7 +4,7 @@ import { panelClass, surfaceClass } from '../src/box';
 
 // 앵커: 화면(1000×800) 아래쪽 입력칸 띠. 높이 32, 가로 100~860
 const a = { top: 600, bottom: 632, left: 100, right: 860, width: 760 };
-const at = (place: Parameters<typeof placeBox>[3], w = 120, h = 28) => placeBox(a, w, h, place, 8, 1000, 800);
+const at = (place: Parameters<typeof placeBox>[2], w = 120, h = 28) => placeBox(a, { w, h }, place, 8, { w: 1000, h: 800 });
 
 describe('placeBox', () => {
   it('top-end 는 앵커 위에 gap 만큼 띄우고 오른쪽 끝을 맞춘다', () => {
@@ -19,8 +19,8 @@ describe('placeBox', () => {
   });
   it('가운데 맞춤과 화면 안으로 밀어 넣기', () => {
     expect(at('top-center').left).toBe(100 + (760 - 120) / 2);
-    expect(placeBox({ ...a, right: 990 }, 200, 28, 'over-end', 8, 1000, 800).left).toBe(790);
-    expect(placeBox({ ...a, left: 0 }, 200, 28, 'over-start', 8, 1000, 800).left).toBe(8);
+    expect(placeBox({ ...a, right: 990 }, { w: 200, h: 28 }, 'over-end', 8, { w: 1000, h: 800 }).left).toBe(790);
+    expect(placeBox({ ...a, left: 0 }, { w: 200, h: 28 }, 'over-start', 8, { w: 1000, h: 800 }).left).toBe(8);
   });
 });
 

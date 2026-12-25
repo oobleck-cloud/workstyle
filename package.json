@@ -1,14 +1,16 @@
 {
   "name": "@oobleck/workstyle",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Workstyle 토큰, 화면 스타일, Vue 킷, React 킷.",
+  "description": "Workstyle: 리퀴드글래스를 바탕에 둔 기본 UI. 토큰, 재질, 화면 스타일, Vue 킷, React 킷.",
   "exports": {
     ".": "./src/index.ts",
     "./colors.css": "./src/colors.css",
     "./tokens.css": "./src/tokens.css",
+    "./motion.css": "./src/motion.css",
     "./ds.css": "./src/ds.css",
+    "./glass/*": "./src/glass/*.ts",
     "./react": "./src/react/index.ts",
     "./react.css": "./src/react/react.css"
   },
@@ -30,17 +32,21 @@
     }
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-vue": "^5.2.0",
     "happy-dom": "^20.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "typescript": "^5.9.3",
     "vitest": "^3.2.7",
-    "vue": "^3.5.44"
+    "vue": "^3.5.44",
+    "vue-tsc": "^2.2.0"
   },
   "scripts": {
     "css": "node scripts/react-css.mjs",
-    "check": "node scripts/react-css.mjs --check && tsc -p tsconfig.react.json && vitest run"
+    "check": "node scripts/react-css.mjs --check && npm run typecheck && vitest run",
+    "typecheck": "vue-tsc -p tsconfig.json && tsc -p tsconfig.react.json"
   }
 }

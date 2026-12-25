@@ -1,8 +1,10 @@
 /** @jsxRuntime automatic @jsxImportSource react */
 // Workstyle 부품(React). 이름·변형은 Vue 킷(../*.vue)과 같고 스타일은 ws.css(ds.css 에 ws- 를 붙인 것).
-import { forwardRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, type ButtonHTMLAttributes, type HTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react';
 import { cx } from './cx';
 import { Icon } from './Icon';
+import { Material } from './Material';
+import { isGlass, type MaterialKind } from '../box';
 import type { IconName } from '../icons';
 
 export type ButtonKind = 'ghost' | 'secondary' | 'primary' | 'danger';
@@ -131,12 +133,14 @@ export function EmptyState({ title, description, action, className }: { title?: 
   );
 }
 
-export function Popover({ label, width, className, children }: { label?: string; width?: number; className?: string; children?: ReactNode }) {
+export type PopoverProps = Omit<HTMLAttributes<HTMLElement>, 'style'> & { label?: string; width?: number; material?: MaterialKind };
+
+export function Popover({ label, width, material = 'glass', className, children, ...rest }: PopoverProps) {
   return (
-    <div className={cx('ws-popover', className)} role="listbox" aria-label={label} style={width ? { width } : undefined}>
+    <Material material={material} className={cx(isGlass(material) ? 'ws-mat-popover' : 'ws-popover', className)} role="listbox" aria-label={label} style={width ? { width } : undefined} {...rest}>
       {label && <div className="ws-menu-label">{label}</div>}
       {children}
-    </div>
+    </Material>
   );
 }
 

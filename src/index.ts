@@ -24,8 +24,19 @@ export { default as Float } from './Float.vue';
 // 박스 언어: Surface(흐름 안) · Panel(겹침) + 앵커 자리(useAnchored·placeBox)
 export { default as Surface } from './Surface.vue';
 export { default as Panel } from './Panel.vue';
-export { surfaceClass, panelClass, type SurfaceKind, type SurfaceTone, type PanelAppearance, type PanelShape } from './box';
+export { surfaceClass, panelClass, isGlass, type SurfaceKind, type SurfaceTone, type MaterialKind, type PanelAppearance, type PanelShape } from './box';
+// 재질: 떠 있는 부품은 유리가 기본이다. 유리 판 안의 단추는 GlassSolidButton
+export { default as Material } from './Material.vue';
+export { default as GlassSolidButton } from './GlassSolidButton.vue';
+export { GLASS_KINDS, type GlassKind } from './glass/recipe';
+export { useLens } from './glass/useLens';
+// 떠 있는 부품
+export { default as Tooltip } from './Tooltip.vue';
+export { default as Toast } from './Toast.vue';
+export { default as CommandPalette } from './CommandPalette.vue';
+export { default as AgentIsland } from './AgentIsland.vue';
+export { default as Island } from './Island.vue';
 export { useAnchored, type AnchoredOptions } from './useAnchored';
-export { placeBox, type Place } from './place';
+export { placeBox, type Place, type Size } from './place';
 export { default as Icon } from './Icon.vue';
 export { ICONS, type IconName } from './icons';

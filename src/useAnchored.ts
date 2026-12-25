@@ -29,7 +29,7 @@ export function useAnchored(o: AnchoredOptions) {
     const m = o.match?.();
     const sized: Record<string, string> = m === 'width' ? { width: `${a.width}px` } : m === 'min' ? { minWidth: `${a.width}px` } : {};
     Object.assign(p.style, sized, { maxHeight: `${vh - 2 * PAD}px` });
-    const { top, left } = placeBox(a, p.offsetWidth, p.offsetHeight, o.place(), o.gap?.() ?? 6, innerWidth, vh);
+    const { top, left } = placeBox(a, { w: p.offsetWidth, h: p.offsetHeight }, o.place(), o.gap?.() ?? 6, { w: innerWidth, h: vh });
     style.value = { top: `${top}px`, left: `${left}px`, maxHeight: `${vh - 2 * PAD}px`, ...sized };
   }
 
